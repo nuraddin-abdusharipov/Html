@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Kutubxona | Site 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary:#00f2ff;
+    --secondary:#7000ff;
+    --bg:#f0f2f5;
+    --card-bg:#fff;
+    --text:#111;
+}
+body{font-family:'Space Grotesk',sans-serif;margin:0;background:var(--bg);}
+header{background:var(--primary);padding:20px;text-align:center;font-weight:700;font-size:1.5rem;color:#000;}
+.container{max-width:1000px;margin:20px auto;padding:20px;background:var(--card-bg);border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+input, select{width:100%;padding:10px;margin:10px 0;border-radius:8px;border:1px solid #ccc;}
+button{padding:10px 15px;background:var(--secondary);border:none;color:#fff;cursor:pointer;border-radius:8px;margin-top:10px;}
+button:hover{opacity:0.9;}
+h2{color:var(--primary);}
+.card{background:#f9f9f9;padding:15px;border-radius:10px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;}
+.flex{display:flex;gap:10px;flex-wrap:wrap;}
+.hidden{display:none;}
+.profile{text-align:center;}
+table{width:100%;border-collapse:collapse;margin-top:10px;}
+td, th{border:1px solid #ccc;padding:10px;text-align:center;}
+</style>
+</head>
+<body>
+
+<header>Online Kutubxona</header>
+
+<div class="container" id="auth-container">
+    <div id="register-form">
+        <h2>Ro'yxatdan o'tish</h2>
+        <input type="text" id="reg-username" placeholder="Foydalanuvchi nomi">
+        <input type="password" id="reg-password" placeholder="Parol">
+        <button onclick="register()">Ro'yxatdan o'tish</button>
+        <p>Allaqachon hisobingiz bormi? <a href="#" onclick="toggleForm()">Kirish</a></p>
+    </div>
+    <div id="login-form" class="hidden">
+        <h2>Kirish</h2>
+        <input type="text" id="login-username" placeholder="Foydalanuvchi nomi">
+        <input type="password" id="login-password" placeholder="Parol">
+        <button onclick="login()">Kirish</button>
+        <p>Hisobingiz yo'qmi? <a href="#" onclick="toggleForm()">Ro'yxatdan o'tish</a></p>
+    </div>
+</div>
+
+<div class="container hidden" id="dashboard">
+    <div class="profile">
+        <h2>Salom, <span id="user-name"></span>!</h2>
+        <p>Balans: <span id="user-balance"></span> so'm</p>
+        <button onclick="logout()">Chiqish</button>
+    </div>
+    <hr>
+
+    <h2>Kitoblar Katalogi</h2>
+    <select id="book-genre" onchange="renderBooks()">
+        <option value="fantastika">Fantastika</option>
+        <option value="ilmiy">Ilmiy</option>
+        <option value="tarix">Tarix</option>
+        <option value="boshqa">Boshqa</option>
+    </select>
+    <div id="books" class="flex"></div>
+
+    <h2>Savatcha</h2>
+    <div id="cart"></div>
+    <button onclick="checkout()">Buyurtma berish</button>
+</div>
+
+<script>
+let users = JSON.parse(localStorage.getItem('users')||'{}');
+let currentUser = null;
+const books = {
+    "fantastika":[{name:"Dunyolar Oralig'ida",price:12000},{name:"Sehrli Olami",price:15000}],
+    "ilmiy":[{name:"Fizika Qoidalari",price:20000},{name:"Biologiya Asoslari",price:18000}],
+    "tarix":[{name:"O'zbekiston Tarixi",price:25000},{name:"Jahon Tarixi",price:22000}],
+    "boshqa":[{name:"Psixologiya",price:15000},{name:"San'at Asarlari",price:18000}]
+};
+let cart = [];
+
+// Form toggle
+function toggleForm(){
+    document.getElementById('register-form').classList.toggle('hidden');
+    document.getElementById('login-form').classList.toggle('hidden');
+}
+
+// Register
+function register(){
+    const username = document.getElementById('reg-username').value.trim();
+    const password = document.getElementById('reg-password').value.trim();
+    if(!username||!password){alert("To'liq kiriting");return;}
+    if(users[username]){alert("Foydalanuvchi mavjud");return;}
+    users[username]={password,balance:100000,orders:[]};
+    localStorage.setItem('users',JSON.stringify(users));
+    alert("Muvaffaqiyatli! Kirish qiling.");
+    toggleForm();
+}
+
+// Login
+function login(){
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value.trim();
+    if(users[username]&&users[username].password===password){
+        currentUser=username;
+        document.getElementById('auth-container').classList.add('hidden');
+        document.getElementById('dashboard').classList.remove('hidden');
+        document.getElementById('user-name').innerText=username;
+        document.getElementById('user-balance').innerText=users[username].balance;
+        renderBooks();
+        renderCart();
+    }else{alert("Noto'g'ri foydalanuvchi yoki parol");}
+}
+
+// Logout
+function logout(){
+    currentUser=null;
+    cart=[];
+    document.getElementById('dashboard').classList.add('hidden');
+    document.getElementById('auth-container').classList.remove('hidden');
+}
+
+// Render Books
+function renderBooks(){
+    const container=document.getElementById('books');
+    container.innerHTML='';
+    const genre=document.getElementById('book-genre').value;
+    books[genre].forEach(item=>{
+        const card=document.createElement('div');
+        card.className='card';
+        card.innerHTML=`<div>${item.name}<br>${item.price} so'm</div>
+        <button onclick="addToCart('${item.name}',${item.price})">Qo'shish</button>`;
+        container.appendChild(card);
+    });
+}
+
+// Cart
+function addToCart(name,price){
+    cart.push({name,price});
+    renderCart();
+}
+
+function renderCart(){
+    const container=document.getElementById('cart');
+    if(cart.length===0){container.innerHTML='Savatchangiz bo\'sh';return;}
+    let html='<table><tr><th>Kitob</th><th>Narx</th></tr>';
+    let total=0;
+    cart.forEach(c=>{html+=`<tr><td>${c.name}</td><td>${c.price}</td></tr>`; total+=c.price;});
+    html+=`<tr><th>Jami</th><th>${total}</th></tr></table>`;
+    container.innerHTML=html;
+}
+
+// Checkout
+function checkout(){
+    if(!currentUser){alert("Kirish qiling");return;}
+    let total=cart.reduce((a,b)=>a+b.price,0);
+    if(users[currentUser].balance<total){alert("Balans yetarli emas!");return;}
+    users[currentUser].balance-=total;
+    users[currentUser].orders.push({items:[...cart],total,date:new Date().toLocaleDateString()});
+    localStorage.setItem('users',JSON.stringify(users));
+    cart=[];
+    alert("Buyurtma tasdiqlandi!");
+    renderCart();
+    document.getElementById('user-balance').innerText=users[currentUser].balance;
+}
+</script>
+</body>
+</html>

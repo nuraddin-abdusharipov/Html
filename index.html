@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allanazarov Hojiakbar | Pro Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --bg: #050505;
+            --card-bg: #111111;
+            --text: #ffffff;
+            --nav-bg: rgba(5, 5, 5, 0.8);
+            --input-bg: #000;
+        }
+
+        /* Light Mode Ranglari */
+        [data-theme="light"] {
+            --bg: #f5f5f7;
+            --card-bg: #ffffff;
+            --text: #1d1d1f;
+            --nav-bg: rgba(245, 245, 247, 0.8);
+            --input-bg: #eee;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Space Grotesk', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; scroll-behavior: smooth; transition: 0.3s; }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(128, 128, 128, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+
+        .nav-links { display: flex; gap: 20px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        #theme-toggle {
+            background: none;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        #theme-toggle:hover { background: var(--primary); color: #000; }
+
+        header { height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; margin-top: 60px; }
+        .profile-img { width: 160px; height: 160px; border-radius: 30px; transform: rotate(-5deg); border: 3px solid var(--primary); object-fit: cover; margin-bottom: 25px; transition: 0.5s; }
+        .profile-img:hover { transform: rotate(0deg) scale(1.05); }
+
+        h1 { font-size: clamp(2rem, 8vw, 3.5rem); letter-spacing: -2px; }
+        .gradient-text { background: linear-gradient(90deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        section { max-width: 1200px; margin: 80px auto; padding: 0 20px; }
+        h2 { font-size: 2rem; margin-bottom: 40px; display: flex; align-items: center; gap: 15px; color: var(--primary); }
+        h2::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, var(--primary), transparent); }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .card { background: var(--card-bg); border: 1px solid rgba(128, 128, 128, 0.2); border-radius: 20px; padding: 25px; transition: 0.4s; position: relative; }
+        .card:hover { border-color: var(--primary); transform: translateY(-10px); }
+
+        .video-box { width: 100%; height: 450px; background: #000; border-radius: 15px; margin-bottom: 15px; overflow: hidden; }
+        video { width: 100%; height: 100%; object-fit: cover; }
+
+        .tag { font-size: 10px; text-transform: uppercase; color: var(--primary); border: 1px solid var(--primary); padding: 2px 10px; border-radius: 20px; margin-bottom: 10px; display: inline-block; }
+        .btn-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 15px; color: var(--text); text-decoration: none; font-weight: bold; }
+
+        .contact-box { background: var(--card-bg); padding: 40px; border-radius: 30px; border: 1px solid rgba(128, 128, 128, 0.2); max-width: 700px; margin: 0 auto; }
+        input, textarea { width: 100%; padding: 15px; margin-bottom: 20px; background: var(--input-bg); border: 1px solid rgba(128, 128, 128, 0.3); border-radius: 12px; color: var(--text); outline: none; }
+        input:focus { border-color: var(--primary); }
+        .submit-btn { background: var(--primary); color: #000; border: none; padding: 18px; border-radius: 12px; font-weight: 700; cursor: pointer; width: 100%; transition: 0.3s; }
+        .submit-btn:hover { opacity: 0.8; transform: scale(0.98); }
+
+        footer { text-align: center; padding: 40px; color: #888; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo" style="font-weight: 700; color: var(--primary);">AH</div>
+    <ul class="nav-links">
+        <li><a href="#mobilography">Mobilograf</a></li>
+        <li><a href="#smm">SMM</a></li>
+        <li><a href="#web">Web Saytlar</a></li>
+        <li><a href="#contact">Aloqa</a></li>
+    </ul>
+    <button id="theme-toggle">🌙 Dark</button>
+</nav>
+
+<header>
+    <img src="11.jpg" alt="Hojiakbar" class="profile-img">
+    <h1>Allanazarov <span class="gradient-text">Hojiakbar</span></h1>
+    <p>Mobilograf • SMM Strategist • Frontend Developer</p>
+</header>
+
+<section id="mobilography">
+    <h2><i class="fas fa-video"></i> Mobilografiya</h2>
+    <div class="grid">
+        <div class="card">
+            <div class="video-box"><video controls><source src="avto.mp4" type="video/mp4"></video></div>
+            <h3>Automotive</h3>
+            <p>Avtomobillar uchun 4K formatdagi kreativ video.</p>
+        </div>
+        <div class="card">
+            <div class="video-box"><video controls><source src="atmos.mp4" type="video/mp4"></video></div>
+            <h3>Atmosphere</h3>
+            <p>Atmosfera va go'zallikni oshirgan video montaj.</p>
+        </div>
+        <div class="card">
+            <div class="video-box"><video controls><source src="uzm.mp4" type="video/mp4"></video></div>
+            <h3>Fashion</h3>
+            <p>O'zim uchun 4k formatda tayyorlangan portfolio rolik.</p>
+        </div>
+    </div>
+</section>
+
+<section id="smm">
+    <h2><i class="fas fa-chart-line"></i> SMM Loyihalar</h2>
+    <div class="grid">
+        <div class="card">
+            <span class="tag">Targeting</span>
+            <h3>Eshik ishlab chiqaruvchi kompaniya</h3>
+            <p>Mebel do'koni uchun vizual kontent va stories dizayni.</p>
+            <a href="https://www.instagram.com/rakhimovdoors?igsh=dHBuNnk4N3AyN3h0" class="btn-link">Instagram <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="card">
+            <span class="tag">Branding</span>
+            <h3>Shaxsiy brend</h3>
+            <p>Auditoriya sonini 3 oyda 200% ga oshirish strategiyasi.</p>
+            <a href="https://www.instagram.com/khivasimple?igsh=MTRzNTNrMWc0YWJwcg==" class="btn-link">Instagram <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="card">
+            <span class="tag">Maqsadli auditoriya</span>
+            <h3>Kapi restuarant</h3>
+            <p>Restoran mijozlarini sezilarli dajada oshirish marketingni kuchaytirish.</p>
+            <a href="https://www.instagram.com/kapi_restaurant?igsh=MWphaWU0Y2NycjZmcw==" class="btn-link">Instagram <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<section id="web">
+    <h2><i class="fas fa-code"></i> Web Saytlar</h2>
+    <div class="grid">
+        <!-- Asl 3 ta sayt -->
+        <div class="card">
+            <span class="tag">Maktab kutubxonasi</span>
+            <h3>2-Son IDUM</h3>
+            <p> Maktab kutubxonasi uchun (responsive) veb-sayt.</p>
+            <a href="https://ckutubxona.netlify.app/" class="btn-link">Saytni ko'rish <i class="fas fa-external-link-alt"></i></a>
+        </div>
+        <div class="card">
+            <span class="tag">Dars jadvali</span>
+            <h3>Jadval</h3>
+            <p>Maktab Jadvallari uchun web sayt.</p>
+            <a href="https://darsjadva1.netlify.app/" class="btn-link">Saytni ko'rish <i class="fas fa-external-link-alt"></i></a>
+        </div>
+        <div class="card">
+            <span class="tag">Oshxona</span>
+            <h3>Mini restuarant</h3>
+            <p>Oilaviy restoran uchun onlayn platforma.</p>
+            <a href="https://mkoshxonaa.netlify.app/" class="btn-link">Saytni ko'rish <i class="fas fa-external-link-alt"></i></a>
+        </div>
+
+        <!-- Qo'shimcha 7 ta sayt (xxx joylarini prompt uchun) -->
+        <div class="card">
+            <span class="tag">xxx</span>
+            <h3>xxx</h3>
+            <p>xxx</p>
+            <a href="xxx" class="btn-link">Saytni ko'rish <i class="fas fa-external-link-alt"></i></a>
+        </div>
+        <div class="card">
+            <span class="tag">xxx</span>
+            <h3>xxx</h3>
+            <p>xxx</p>
+            <a href="xxx" class="btn-link">Saytni ko'rish <i class="fas fa-external-link-alt"></i></a>
+        </div>
+        <div class="card">
+            <span class="tag">xxx</span>
+            <h3>xxx</h3>
+            <p>xxx</p>
+            <a href="xxx" class="btn-link">Saytni ko'rish <i class="fas fa-external-link-alt"></i></a>
+        </div>
+        <div class="card">
+            <span class="tag">xxx</span>
+            <h3>xxx</h3>
+            <p>xxx</p>
+            <a href="xxx" class="btn-link">Saytni ko'rish <i class="fas fa-external-link-alt"></i></a>
+        </div>
+        <div class="card">
+            <span class="tag">xxx</span>
+            <h3>xxx</h3>
+            <p>xxx</p>
+            <a href="xxx" class="btn-link">Saytni ko'rish <i class="fas fa-external-link-alt"></i></a>
+        </div>
+        <div class="card">
+            <span class="tag">xxx</span>
+            <h3>xxx</h3>
+            <p>xxx</p>
+            <a href="xxx" class="btn-link">Saytni ko'rish <i class="fas fa-external-link-alt"></i></a>
+        </div>
+        <div class="card">
+            <span class="tag">xxx</span>
+            <h3>xxx</h3>
+            <p>xxx</p>
+            <a href="xxx" class="btn-link">Saytni ko'rish <i class="fas fa-external-link-alt"></i></a>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="contact-box">
+        <h2><i class="fas fa-paper-plane"></i> Bog'lanish</h2>
+        <input type="text" id="userName" placeholder="Ismingiz">
+        <input type="text" id="userPhone" placeholder="Telefon raqamingiz">
+        <textarea id="userMsg" rows="5" placeholder="Sizga qanday yordam bera olaman?"></textarea>
+        <button class="submit-btn" onclick="sendToTelegram()" id="sendBtn">Yuborish</button>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Allanazarov Hojiakbar. .</p>
+</footer>
+
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const htmlElement = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+        if (htmlElement.getAttribute('data-theme') === 'light') {
+            htmlElement.removeAttribute('data-theme');
+            themeToggle.innerHTML = '🌙 Dark';
+        } else {
+            htmlElement.setAttribute('data-theme', 'light');
+            themeToggle.innerHTML = '☀️ Light';
+        }
+    });
+
+    async function sendToTelegram() {
+        const btn = document.getElementById('sendBtn');
+        const name = document.getElementById('userName').value;
+        const phone = document.getElementById('userPhone').value;
+        const msg = document.getElementById('userMsg').value;
+
+        const token = "8386511500:AAECly5-RAAAxahRhlSibZnCrbCXVjKO7iU";
+        const chatId = "7811964918";
+
+        if(!name || !phone) {
+            alert("Iltimos, ism va telefonni kiriting!");
+            return;
+        }
+
+        btn.innerText = "Yuborilmoqda...";
+        btn.disabled = true;
+
+        const text = `🔥 **Yangi Foydalanuvchi!**\n\n👤 Ism: ${name}\n📞 Tel: ${phone}\n💬 Xabar: ${msg}`;
+        const url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(text)}&parse_mode=Markdown`;
+
+        try {
+            const res = await fetch(url);
+            if(res.ok) {
+                alert("Xabaringiz Hojiakbarga yetib bordi! ✅");
+                document.getElementById('userName').value = "";
+                document.getElementById('userPhone').value = "";
+                document.getElementById('userMsg').value = "";
+            } else {
+                alert("Xatolik! Chat IDni tekshiring.");
+            }
+        } catch (e) {
+            alert("Internet aloqasi mavjud emas.");
+        } finally {
+            btn.innerText = "Yuborish";
+            btn.disabled = false;
+        }
+    }
+</script>
+
+</body>
+</html>
